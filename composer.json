@@ -1,0 +1,32 @@
+{
+    "name": "urgesta/postcard",
+    "description": "Draws a 1200 x 630 share image for every Statamic entry with PHP's own GD. No screenshot service.",
+    "type": "statamic-addon",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "ext-gd": "*",
+        "statamic/cms": "^6.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "orchestra/testbench": "^10.0 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": {"Urgesta\\Postcard\\": "src"}
+    },
+    "autoload-dev": {
+        "psr-4": {"Urgesta\\Postcard\\Tests\\": "tests"}
+    },
+    "extra": {
+        "statamic": {
+            "name": "Postcard",
+            "description": "Share images drawn by PHP, no screenshot service"
+        },
+        "laravel": {
+            "providers": ["Urgesta\\Postcard\\ServiceProvider"]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

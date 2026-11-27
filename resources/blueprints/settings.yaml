@@ -1,0 +1,100 @@
+tabs:
+  design:
+    display: Design
+    sections:
+      -
+        display: Colours and text
+        fields:
+          -
+            handle: background_color
+            field:
+              type: text
+              display: Background colour
+              instructions: 'A hex colour such as #1f2a44.'
+              default: '#1f2a44'
+              validate: ['required', 'regex:/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/']
+              width: 50
+          -
+            handle: text_color
+            field:
+              type: text
+              display: Text colour
+              instructions: 'A hex colour such as #ffffff.'
+              default: '#ffffff'
+              validate: ['required', 'regex:/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/']
+              width: 50
+          -
+            handle: title_font_size
+            field:
+              type: integer
+              display: Title size
+              instructions: 'Starting size in pixels. Long titles shrink to fit.'
+              default: 68
+              validate: ['required', 'integer', 'min:24', 'max:120']
+              width: 50
+          -
+            handle: site_font_size
+            field:
+              type: integer
+              display: Site name size
+              instructions: 'Size in pixels.'
+              default: 30
+              validate: ['required', 'integer', 'min:14', 'max:60']
+              width: 50
+          -
+            handle: site_name
+            field:
+              type: text
+              display: Site name
+              instructions: 'Printed at the bottom left. Leave empty to use the name of the Statamic site.'
+      -
+        display: Pictures
+        fields:
+          -
+            handle: logo
+            field:
+              type: assets
+              display: Logo
+              instructions: 'Optional. A PNG or JPG, drawn at the top left.'
+              max_files: 1
+              mode: list
+              container: assets
+          -
+            handle: image_field
+            field:
+              type: text
+              display: Image field handle
+              instructions: 'The handle of the assets field on your entries that holds a picture. It is drawn on the right.'
+              default: image
+  where:
+    display: Where
+    sections:
+      -
+        display: Which entries
+        fields:
+          -
+            handle: collections
+            field:
+              type: collections
+              display: Collections
+              instructions: 'Entries in these collections get an image each time they are saved.'
+              mode: select
+          -
+            handle: published_only
+            field:
+              type: toggle
+              display: Published entries only
+              default: true
+  preview:
+    display: Preview
+    sections:
+      -
+        display: Preview of the saved settings
+        instructions: 'Save, then reload this page to see the change.'
+        fields:
+          -
+            handle: preview
+            field:
+              type: html
+              display: Share image
+              html: '<img src="/cp/postcard/preview" alt="Preview of the share image" style="max-width:100%;border:1px solid #ddd;border-radius:6px">'
